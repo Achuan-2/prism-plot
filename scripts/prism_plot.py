@@ -34,6 +34,14 @@ PRESETS = {
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 
+def catalog_template_sha256(path: Path) -> str:
+    """Hash PZFX with LF line endings and other formats as raw bytes."""
+    data = path.read_bytes()
+    if path.suffix.lower() == ".pzfx":
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
 def analysis_profiles():
     """Read the finite catalog of verified native configurations."""
     catalog = json.loads((ASSETS / "analysis-profiles.json").read_text(encoding="utf-8"))
@@ -49,7 +57,7 @@ def analysis_profiles():
         template = (ASSETS / profile["template"]).resolve()
         if not template.is_relative_to(ASSETS.resolve()) or not template.is_file():
             raise ValueError(f"分析配置缺少 assets 内的模板: {profile['template']}")
-        if hashlib.sha256(template.read_bytes()).hexdigest() != profile["sha256"]:
+        if catalog_template_sha256(template) != profile["sha256"]:
             raise ValueError(f"原生配置模板已改变，需重新核对并登记校验值: {profile['template']}")
         if any(not isinstance(profile[field], int) or profile[field] < 1
                for field in ("table_index", "graph_index", "results_index", "groups", "minimum_observations")):
@@ -139,7 +147,7 @@ def graph_profiles():
         path = (ASSETS / profile["template"]).resolve()
         if not path.is_relative_to(ASSETS.resolve()) or not path.is_file():
             raise ValueError("图形模板缺失或路径超出 assets")
-        if hashlib.sha256(path.read_bytes()).hexdigest() != profile["sha256"]:
+        if catalog_template_sha256(path) != profile["sha256"]:
             raise ValueError(f"图形模板已改变，需重新核对: {path.name}")
         parse_template(path)
     return profiles

@@ -3,7 +3,7 @@
   "profiles": [
     {
       "template": "welch-mean-sem.pzfx",
-      "sha256": "f639b6187debf76efa0367f212eda5178f272ca9f7552706f9ea5be415d157a1",
+      "sha256": "3a238a328725b2532ef007c92e6d53507258457a32722bc83764edc50b6b9cdf",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -66,7 +66,7 @@
     },
     {
       "template": "welch-mean-sd.pzfx",
-      "sha256": "61013420954346d6e897767e1a916461a8e1bf9d0007fde0f3fcfcd1952bd47d",
+      "sha256": "686dc8674859239db2680b7a7bac3154e800cbe59959ca6698e3787b22797ae7",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -129,7 +129,7 @@
     },
     {
       "template": "student-t-sem.pzfx",
-      "sha256": "62054d55703d15a0857c15692b133401c71fddf6495c8fd4be4ee4bbde85aa0d",
+      "sha256": "7761847b45e87a1e38ef3cb1d6c0966efb4b02a9520eb7a09081e0b8bbf1964a",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -192,7 +192,7 @@
     },
     {
       "template": "paired-t-sem.pzfx",
-      "sha256": "0ee4aa5866f6682d57170f919c3335ea3b5a10ab4171247fbf4267c7bb7b7ed6",
+      "sha256": "61d90b452485d23afa6383c2493272eacd19edf790c8dfc3750b9b651385e63a",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -255,7 +255,7 @@
     },
     {
       "template": "mann-whitney-sem.pzfx",
-      "sha256": "a4f6d89fac31ae4eeae2406e9a49ef87bce432a6d2e3b2b2ad4fd2edc7f31fc3",
+      "sha256": "f5e70ca2535f99f40faf92b5aaded65631a2835023d8e1c7ac3c0c76205b29d7",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -318,7 +318,7 @@
     },
     {
       "template": "wilcoxon-sem.pzfx",
-      "sha256": "c5f3f6799e8ba0ceca5f03312e9610f6995061b36d15e28ef3fe8183d91da581",
+      "sha256": "e212cce83278a00716e08220a78c59105a56f68bfc7f875b424ace0d7fc8e9e9",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -381,7 +381,7 @@
     },
     {
       "template": "anova-tukey-sem.pzfx",
-      "sha256": "7f1ea0e330b301fb80fa9299d1b99f810fa1524da02bf6a3709c779841487c4c",
+      "sha256": "e548003f04576b9b861695b2a831b77405a6e2327e9c5f6cceb0ef8b1b14f85a",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",

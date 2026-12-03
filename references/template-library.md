@@ -33,7 +33,7 @@ Prism 10+ 的 `.prism` 是容器格式：数据为 CSV，分析参数和结果�
 
 本次已在项目副本中更改 `experimentalDesign` 为 `UNPAIRED_T_TEST`、`PAIRED_T_TEST`、`MANN_WHITNEY_TEST`、`WILCOXON_TEST`，随后让 Prism `RecalcAll`、保存并核对实际结果，验证了本机版本中的这些路径。此能力不属于 `.pzc` 分析创建命令，也不代表任意 JSON 参数或其他版本都兼容。维护新组合时，保留其他参数，先验证 Prism 重算后的方法、样本数、结果和标注，再登记模板；不要修改缓存结果来代替重算。
 
-PZFX 目录通过 SHA256 固定已验证的原生配置；原生参数快照记录在分析目录中。完成运行后读取真正由 Prism 保存的 `.prism`，再次检查实际 experimentalDesign、双侧选项或 ANOVA 的 Tukey/ALL_VS_ALL 设置。模板变化后先重新验收再更新 SHA，不绕过校验。保留旧 `.prism` 模板以兼容历史引用，新目录选择 PZFX。
+PZFX 目录通过 SHA256 固定已验证的原生配置。登记时使用 `scripts/prism_plot.py` 的 `catalog_template_sha256`，将 PZFX 字节中的 CRLF 统一为 LF 后计算哈希。`--analysis` 运行清单中的 `template_sha256` 记录实际使用文件的原始字节哈希。原生参数快照记录在分析目录中。完成运行后读取真正由 Prism 保存的 `.prism`，再次检查实际 experimentalDesign、双侧选项或 ANOVA 的 Tukey/ALL_VS_ALL 设置。模板变化后先重新验收再更新 SHA。保留旧 `.prism` 模板以兼容历史引用，新目录选择 PZFX。
 
 ## 运行与预览
 

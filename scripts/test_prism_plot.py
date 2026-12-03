@@ -73,6 +73,29 @@ class PrismDataTests(unittest.TestCase):
         with patch.object(prism, "ASSETS", assets), self.assertRaisesRegex(ValueError, "已改变"):
             prism.analysis_profiles()
 
+    def test_pzfx_catalogs_accept_checkout_line_endings_but_detect_content_changes(self):
+        assets = self.root / "assets"
+        assets.mkdir()
+        for catalog_name, load in (("analysis-profiles.json", prism.analysis_profiles),
+                                   ("graph-profiles.json", prism.graph_profiles)):
+            catalog = json.loads((prism.ASSETS / catalog_name).read_bytes())
+            profile = catalog["profiles"][0]
+            catalog["profiles"] = [profile]
+            (assets / catalog_name).write_text(json.dumps(catalog), encoding="utf-8")
+            template = assets / profile["template"]
+            lf = (prism.ASSETS / template.name).read_bytes().replace(b"\r\n", b"\n")
+            variants = {"LF": lf, "CRLF": lf.replace(b"\n", b"\r\n"),
+                        "mixed": lf.replace(b"\n", b"\r\n", 1)}
+            with patch.object(prism, "ASSETS", assets):
+                for label, data in variants.items():
+                    with self.subTest(catalog=catalog_name, line_endings=label):
+                        template.write_bytes(data)
+                        self.assertEqual(load(), [profile])
+                with self.subTest(catalog=catalog_name, modified=True):
+                    template.write_bytes(lf + b"<!-- changed -->\n")
+                    with self.assertRaisesRegex(ValueError, "已改变"):
+                        load()
+
     def test_paired_methods_reject_asymmetric_missing_observations(self):
         for analysis in ("paired-t", "wilcoxon"):
             with self.subTest(analysis=analysis), self.assertRaisesRegex(ValueError, "单边缺测"):

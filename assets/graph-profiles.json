@@ -3,7 +3,7 @@
   "profiles": [
     {
       "template": "scatter-sem.pzfx",
-      "sha256": "ca140065903f2bd20e2aa1b41e66712cef05a763569ddbe1acb3eedcfcb8be4d",
+      "sha256": "fc2cb0dd51b4de6e09165e94e03525dcc0a327f1f6cd76fad4f390e82d888a1b",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -17,7 +17,7 @@
     },
     {
       "template": "bar-sem.pzfx",
-      "sha256": "3380a208fbb9ea5ef70e429469b511f91477c0b6c3111851d621dac6fbd3e750",
+      "sha256": "6636457fe1e58145735b1792fb94a37e314c51fb79d600c178c3e5eaf1691075",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -31,7 +31,7 @@
     },
     {
       "template": "box-minmax.pzfx",
-      "sha256": "58d6a2d2c6b63d65981046d33567dab15214020db6baf3e820e58996fa6bfb09",
+      "sha256": "2f064b73480a0098b7dd660fc5832d72fdce3610cb9d50e1748d95fa11aeffc4",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -45,7 +45,7 @@
     },
     {
       "template": "paired-lines.pzfx",
-      "sha256": "9290b69fe30fe86c485baf358420f33acdd5baf3066c52487fafee075b9c2bab",
+      "sha256": "e7e89bbed5023910f7fe95b114e044490ceb06f5600ef37f0283c2f2c5c91ce3",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
@@ -60,7 +60,7 @@
     },
     {
       "template": "xy-line.pzfx",
-      "sha256": "f0ed4267279a764e71ead5e76bf622e1fa69c5d331595e1a36c3a7584959ff95",
+      "sha256": "91ee790e9e038774bcc9ccd343f8491f362e767f8a0a13e07a0cac780d475ae4",
       "table_index": 1,
       "graph_index": 1,
       "prism_version": "10.3.1.509",
